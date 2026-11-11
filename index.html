@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ro">
 
 <head>
     <!-- Google tag (gtag.js) -->
@@ -8,405 +8,376 @@
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-
         gtag('config', 'G-NQQTQ8V6YH');
     </script>
-    <title>Dobos Cezar Guitar</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Doboș Cezar — Chitară clasică</title>
+    <meta name="description" content="Doboș Cezar — chitarist clasic. Biografie, galerie, premii și contact.">
+    <meta name="theme-color" content="#0c0b0a">
+    <meta property="og:title" content="Doboș Cezar — Classical Guitar">
+    <meta property="og:image" content="poze/ce6.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1 class="titlu">Doboș Cezar</h1>
-    <div class="chenar">
-        <div class="meniu">
-            <h3 class="awards-meniu desktop-only">
-                <a href="index.html">
-                    <span class="text-ro">Acasă</span>
-                    <span class="text-en">Home</span>
-                </a>
-            </h3>
-            <h3 class="awards-meniu desktop-only">
-                <a href="gallery.html">
-                    <span class="text-ro">Galerie</span>
-                    <span class="text-en">Gallery</span>
-                </a>
-            </h3>
-            <h3 class="awards-meniu desktop-only">
-                <a href="awards.html">
-                    <span class="text-ro">Premii</span>
-                    <span class="text-en">Awards</span>
-                </a>
-            </h3>
+    <div class="progress" aria-hidden="true"></div>
 
-            <div class="lang-container desktop-only">
-                <img src="https://flagcdn.com/w40/ro.png" class="steag" onclick="setLimba('ro')">
-                <img src="https://flagcdn.com/w40/gb.png" class="steag" onclick="setLimba('en')">
-            </div>
-            <div class="burger-icon" onclick="toggleMobileMenu()">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-        </div>
-
-        <div class="mobile-overlay" id="mobileMenu">
-            <a href="javascript:void(0)" class="closebtn" onclick="toggleMobileMenu()">&times;</a>
-            <div class="overlay-content">
-                <div class="lang-container"
-                    style="display: flex; justify-content: center;  width: 100%; margin-bottom: 100px; margin-left: 0px;">
-                    <img src="https://flagcdn.com/w40/ro.png" class="steag" onclick="setLimba('ro')"
-                        style="width: 40px; height: auto;">
-                    <img src="https://flagcdn.com/w40/gb.png" class="steag" onclick="setLimba('en')"
-                        style="width: 40px; height: auto;">
+    <!-- ===== NAV ===== -->
+    <header class="nav">
+        <div class="container">
+            <a href="index.html" class="brand" aria-label="Doboș Cezar">
+                <span class="brand-mark">DC</span>
+                <span class="brand-name">Doboș Cezar</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active"><span class="text-ro">Acasă</span><span class="text-en">Home</span></a></li>
+                <li><a href="gallery.html"><span class="text-ro">Galerie</span><span class="text-en">Gallery</span></a></li>
+                <li><a href="awards.html"><span class="text-ro">Premii</span><span class="text-en">Awards</span></a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="lang-switch" role="group" aria-label="Limbă / Language">
+                    <button class="steag" data-lang="ro">RO</button>
+                    <button class="steag" data-lang="en">EN</button>
                 </div>
-                <a href="index.html">
-                    <span class="text-ro">Acasă</span>
-                    <span class="text-en">Home</span>
-                </a>
-                <a href="gallery.html">
-                    <span class="text-ro">Galerie</span>
-                    <span class="text-en">Gallery</span>
-                </a>
-                <a href="awards.html">
-                    <span class="text-ro">Premii</span>
-                    <span class="text-en">Awards</span>
-                </a>
-
-
-            </div>
-
-
-        </div>
-        <img src="poze/cezar1.jpeg" class="desktop-only">
-        <img src="poze/cezar5.jpg" class="mobile-only">
-
-    </div>
-
-    <div class="bio">
-
-        <h1 class="subtitlu">
-            <span class="text-ro">Biografie</span>
-            <span class="text-en">Biography</span>
-        </h1>
-
-
-     <div class="continut-bio">
-            <div class="intro-container" id="sectiune-cezar">
-                <span class="text-ro">
-                    Numele meu este Dobos Cezar, <br> sunt cântăreț de chitară
-                    <span class="schimbator" id="text-dinamic" style="font-size: 3rem;">clasică</span>
-                    <br>
-                    <span style="font-size: 2rem; color: rgba(46, 10, 10, 0.704);">si uneori vioară :)</span>
-                </span>
-                <span class="text-en">
-    My name is Cezar Doboș <br> and I am a 
-    <span class="schimbator" id="text-dinamic-en" style="font-size: 3rem;">classical</span>
-
-    guitar player
-    <br>
-    <span style="font-size: 2rem; color: rgba(46, 10, 10, 0.704);">and sometimes the violin :)</span>
-</span>
-            </div>
-
-
-            <div class="bio_centru">
-                <p class="text-ro">
-                    Doboș Cezar a început studiul chitarei la vârsta de 10 ani la Colegiul Național de Arte "George
-                    Apostu" Bacău.
-                    S-a făcut remarcat în concursuri precum: „Alexandru Marghiloman", „George Georgescu", „Noelia
-                    Prisecaru", „Artfest Ploiești".
-                    Acesta a obținut mențiune în cadrul Olimpiadei Naționale de Interpretare și locul III în cadrul
-                    „Festivalului Internațional Transilvania”.
-                    A susținut recitaluri în cadrul festivalului Chei organizat de Universitatea Națională de Muzică din
-                    București, dar și în cadrul asociației Chitara Nova.
-                    De-a lungul timpului a urmat cursuri de măiestrie alături de nume cunoscute atât în plan național
-                    cât și internațional precum Daniel Dragomirescu,
-                    Pedrag Stankovic și Emil Efendic. A terminat studiile de licență la Universitatea Națională de
-                    Muzică București sub îndrumarea profesorului
-                    Conf. Univ. Dr. Cătălin Ștefănescu-Pătrașcu, în prezent urmând cursuri de masterat la Universitatea
-                    Națională de Arte "George Enescu" din Iași
-                    unde studiază cu Lec. Univ. Dr. Dan Arhire și  Asistent Univ. Dr. Dragoș Ilie.
-                </p>
-
-                <p class="text-en">
-                    Doboș Cezar began studying guitar at the age of 10 at the "George Apostu" National College of Arts
-                    in Bacău.
-                    He distinguished himself in competitions such as: "Alexandru Marghiloman", "George Georgescu",
-                    "Noelia Prisecaru", and "Artfest Ploiești".
-                    He obtained a mention at the National Interpretation Olympiad and 3rd place at the "Transilvania"
-                    International Festival.
-                    He gave recitals at the Chei Festival organized by the National University of Music Bucharest, as
-                    well as within the Chitara Nova association.
-                    Over time, he attended masterclasses with renowned names both nationally and internationally, such
-                    as Daniel Dragomirescu,
-                    Pedrag Stankovic, and Emil Efendic. He completed his bachelor's studies at the National University
-                    of Music Bucharest under the guidance of
-                    Prof. Univ. Dr. Cătălin Ștefănescu-Pătrașcu, and is currently pursuing master's studies at the
-                    "George Enescu" National University of Arts in Iași,
-                    studying with Lec. Univ. Dr. Dan Arhire și  Asistent Univ. Dr. Dragoș Ilie.
-                </p>
-            </div>
-
-        </div>
-    </div>
-
-    </div>
-
-
-
-    <div class="gallery">
-
-        <span class="subtitlu">
-            <span class="text-ro">Galerie</span>
-            <span class="text-en">Gallery</span>
-        </span>
-
-
-        <div class="galerie-grid" >
-            <div class="card-poza" >
-                <img src="poze/cezar2.jpeg">
-            </div>
-            <div class="card-poza  card-wide">
-                <img src="poze/cezar1.jpeg">
-            </div>
-            <div class="card-poza " >
-                <img src="poze/cezar5.jpg">
-            </div>
-            <div class="card-poza card-wide">
-                <img src="poze/cezar3.jpg">
-            </div>
-            <div class="card-poza ">
-                <img src="poze/cezar4.jpg">
-            </div>
-            <div class="card-poza ">
-                <img src="poze/cezar6.jpg">
+                <button class="burger" aria-label="Meniu" aria-expanded="false"><span></span><span></span></button>
             </div>
         </div>
-    </div>
-    <div id="modal-poza" class="modal">
-        <span class="inchide">&times;</span>
-        <img class="modal-content" id="img-mare">
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Meniu mobil">
+        <a href="index.html" class="m-link active"><small>01</small><span class="text-ro">Acasă</span><span class="text-en">Home</span></a>
+        <a href="gallery.html" class="m-link"><small>02</small><span class="text-ro">Galerie</span><span class="text-en">Gallery</span></a>
+        <a href="awards.html" class="m-link"><small>03</small><span class="text-ro">Premii</span><span class="text-en">Awards</span></a>
+        <div class="lang-switch" role="group" aria-label="Limbă / Language">
+            <button class="steag" data-lang="ro">RO</button>
+            <button class="steag" data-lang="en">EN</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ===== HERO ===== -->
+        <section class="hero" id="top">
+            <div class="hero-media">
+                <img src="poze/ce6.jpeg" alt="Doboș Cezar cântând la chitară clasică" fetchpriority="high">
+            </div>
+
+            <div class="container">
+                <div class="hero-content">
+                    <span class="eyebrow fade-up" style="--d:.2s">
+                        <span class="text-ro">Chitarist clasic · România</span>
+                        <span class="text-en">Classical guitarist · Romania</span>
+                    </span>
+                    <h1 class="hero-title">
+                        <span class="line split">Doboș</span>
+                        <span class="line split" data-offset="6">Cezar</span>
+                    </h1>
+
+                    <p class="hero-role fade-up" style="--d:1s" id="sectiune-cezar">
+                        <span class="text-ro">Chitară <span class="rotator" id="text-dinamic"><span>clasică</span></span></span>
+                        <span class="text-en"><span class="rotator" id="text-dinamic-en"><span>classical</span></span> guitar</span>
+                        <span class="hero-sub">
+                            <span class="text-ro">…și uneori vioară :)</span>
+                            <span class="text-en">…and sometimes the violin :)</span>
+                        </span>
+                    </p>
+
+                    <div class="hero-actions fade-up" style="--d:1.2s">
+                        <a href="#bio" class="btn btn-primary">
+                            <span class="text-ro">Descoperă povestea</span>
+                            <span class="text-en">Discover the story</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-ghost">
+                            <span class="text-ro">Rezervă un recital</span>
+                            <span class="text-en">Book a recital</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="strings" aria-hidden="true">
+                <div class="string" style="--w:.6px"></div>
+                <div class="string" style="--w:.8px"></div>
+                <div class="string" style="--w:1px"></div>
+                <div class="string" style="--w:1.3px"></div>
+                <div class="string" style="--w:1.6px"></div>
+                <div class="string" style="--w:2px"></div>
+            </div>
+
+            <a href="#bio" class="scroll-cue fade-up" style="--d:1.6s" aria-label="Scroll">
+                <span class="mouse"></span>
+                Scroll
+            </a>
+        </section>
+
+        <!-- ===== MARQUEE ===== -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-item">Alexandru Marghiloman</span>
+                <span class="marquee-item">George Georgescu</span>
+                <span class="marquee-item">Noelia Prisecaru</span>
+                <span class="marquee-item">Artfest Ploiești</span>
+                <span class="marquee-item">Festivalul Transilvania</span>
+                <span class="marquee-item">Festivalul Chei</span>
+                <span class="marquee-item">Chitara Nova</span>
+                <span class="marquee-item">Appassionato</span>
+                <span class="marquee-item">Alexandru Marghiloman</span>
+                <span class="marquee-item">George Georgescu</span>
+                <span class="marquee-item">Noelia Prisecaru</span>
+                <span class="marquee-item">Artfest Ploiești</span>
+                <span class="marquee-item">Festivalul Transilvania</span>
+                <span class="marquee-item">Festivalul Chei</span>
+                <span class="marquee-item">Chitara Nova</span>
+                <span class="marquee-item">Appassionato</span>
+            </div>
+        </div>
+
+        <!-- ===== BIOGRAFIE ===== -->
+        <section class="section bio" id="bio">
+            <div class="container about-grid">
+                <div class="portrait reveal">
+                    <div class="portrait-frame reveal-img">
+                        <img src="poze/cezar5.jpg" alt="Portret Doboș Cezar" loading="lazy" data-parallax="0.08">
+                    </div>
+                    <div class="portrait-badge">
+                        <span class="ico"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <div>
+                            <strong><span class="text-ro">Masterand</span><span class="text-en">Master's student</span></strong>
+                            <span>UNAGE „George Enescu" Iași</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="eyebrow reveal"><span class="text-ro">Biografie</span><span class="text-en">Biography</span></span>
+                    <h2 class="h-display reveal" style="--d:.1s">
+                        <span class="text-ro">O viață dedicată <em>chitarei</em></span>
+                        <span class="text-en">A life devoted to the <em>guitar</em></span>
+                    </h2>
+
+                    <div class="bio-text reveal" style="--d:.2s; margin-top:32px">
+                        <div class="text-ro">
+                            <p>Doboș Cezar a început studiul chitarei la vârsta de 10 ani la Colegiul Național de Arte „George Apostu" Bacău. S-a făcut remarcat în concursuri precum: „Alexandru Marghiloman", „George Georgescu", „Noelia Prisecaru", „Artfest Ploiești". Acesta a obținut mențiune în cadrul Olimpiadei Naționale de Interpretare și locul III în cadrul „Festivalului Internațional Transilvania".</p>
+                            <p>A susținut recitaluri în cadrul festivalului Chei organizat de Universitatea Națională de Muzică din București, dar și în cadrul asociației Chitara Nova. De-a lungul timpului a urmat cursuri de măiestrie alături de nume cunoscute atât în plan național cât și internațional precum Daniel Dragomirescu, Predrag Stanković și Emil Efendić. A terminat studiile de licență la Universitatea Națională de Muzică București sub îndrumarea profesorului Conf. Univ. Dr. Cătălin Ștefănescu-Pătrașcu, în prezent urmând cursuri de masterat la Universitatea Națională de Arte „George Enescu" din Iași, unde studiază cu Lect. Univ. Dr. Dan Arhire și Asist. Univ. Dr. Dragoș Ilie.</p>
+                        </div>
+                        <div class="text-en">
+                            <p>Doboș Cezar began studying guitar at the age of 10 at the "George Apostu" National College of Arts in Bacău. He distinguished himself in competitions such as "Alexandru Marghiloman", "George Georgescu", "Noelia Prisecaru" and "Artfest Ploiești". He obtained a mention at the National Interpretation Olympiad and 3rd place at the "Transilvania" International Festival.</p>
+                            <p>He gave recitals at the Chei Festival organized by the National University of Music Bucharest, as well as within the Chitara Nova association. Over time, he attended masterclasses with renowned names both nationally and internationally, such as Daniel Dragomirescu, Predrag Stanković and Emil Efendić. He completed his bachelor's studies at the National University of Music Bucharest under the guidance of Assoc. Prof. Dr. Cătălin Ștefănescu-Pătrașcu, and is currently pursuing master's studies at the "George Enescu" National University of Arts in Iași, studying with Lect. Dr. Dan Arhire and Asst. Dr. Dragoș Ilie.</p>
+                        </div>
+                    </div>
+
+                    <div class="chips reveal" style="--d:.3s">
+                        <span class="chip"><i class="fa-solid fa-star" style="color:var(--accent);margin-right:6px"></i>Masterclass</span>
+                        <span class="chip">Daniel Dragomirescu</span>
+                        <span class="chip">Predrag Stanković</span>
+                        <span class="chip">Emil Efendić</span>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat reveal" style="--d:.1s">
+                            <div class="stat-num"><span data-count="17">0</span><sup>+</sup></div>
+                            <div class="stat-label"><span class="text-ro">Premii și distincții</span><span class="text-en">Prizes &amp; distinctions</span></div>
+                        </div>
+                        <div class="stat reveal" style="--d:.2s">
+                            <div class="stat-num"><span data-count="10">0</span></div>
+                            <div class="stat-label"><span class="text-ro">Ani — vârsta primei lecții</span><span class="text-en">Years old at first lesson</span></div>
+                        </div>
+                        <div class="stat reveal" style="--d:.3s">
+                            <div class="stat-num"><span data-count="3">0</span></div>
+                            <div class="stat-label"><span class="text-ro">Instituții de artă</span><span class="text-en">Arts institutions</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PARCURS ===== -->
+        <section class="section" style="padding-top:0">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow reveal"><span class="text-ro">Parcurs</span><span class="text-en">Journey</span></span>
+                        <h2 class="h-display reveal" style="--d:.1s">
+                            <span class="text-ro">Formare <em>artistică</em></span>
+                            <span class="text-en">Artistic <em>education</em></span>
+                        </h2>
+                    </div>
+                </div>
+                <div class="journey">
+                    <article class="card reveal" style="--d:0s">
+                        <div class="card-ico"><i class="fa-solid fa-guitar"></i></div>
+                        <span class="meta">Bacău</span>
+                        <h3><span class="text-ro">Colegiul Național de Arte „George Apostu"</span><span class="text-en">"George Apostu" National College of Arts</span></h3>
+                        <p><span class="text-ro">Primii pași în studiul chitarei clasice, la doar 10 ani.</span><span class="text-en">The first steps in classical guitar, at only 10 years old.</span></p>
+                    </article>
+                    <article class="card reveal" style="--d:.12s">
+                        <div class="card-ico"><i class="fa-solid fa-building-columns"></i></div>
+                        <span class="meta"><span class="text-ro">Licență · București</span><span class="text-en">Bachelor · Bucharest</span></span>
+                        <h3><span class="text-ro">Universitatea Națională de Muzică</span><span class="text-en">National University of Music</span></h3>
+                        <p><span class="text-ro">Sub îndrumarea Conf. Univ. Dr. Cătălin Ștefănescu-Pătrașcu.</span><span class="text-en">Under the guidance of Assoc. Prof. Dr. Cătălin Ștefănescu-Pătrașcu.</span></p>
+                    </article>
+                    <article class="card reveal" style="--d:.24s">
+                        <div class="card-ico"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span class="meta"><span class="text-ro">Masterat · Iași</span><span class="text-en">Master's · Iași</span></span>
+                        <h3><span class="text-ro">Universitatea Națională de Arte „George Enescu"</span><span class="text-en">"George Enescu" National University of Arts</span></h3>
+                        <p><span class="text-ro">Studiază cu Lect. Univ. Dr. Dan Arhire și Asist. Univ. Dr. Dragoș Ilie.</span><span class="text-en">Studying with Lect. Dr. Dan Arhire and Asst. Dr. Dragoș Ilie.</span></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GALERIE ===== -->
+        <section class="section gallery" style="padding-top:0">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow reveal"><span class="text-ro">Galerie</span><span class="text-en">Gallery</span></span>
+                        <h2 class="h-display reveal" style="--d:.1s">
+                            <span class="text-ro">Momente pe <em>scenă</em></span>
+                            <span class="text-en">Moments on <em>stage</em></span>
+                        </h2>
+                    </div>
+                    <a href="gallery.html" class="btn btn-ghost reveal">
+                        <span class="text-ro">Vezi toată galeria</span>
+                        <span class="text-en">See full gallery</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="gallery-preview">
+                    <button class="g-item reveal-img"><img src="poze/cezar2.jpeg" alt="Doboș Cezar — fotografie 1" loading="lazy"></button>
+                    <button class="g-item reveal-img" style="--d:.1s"><img src="poze/cezar3.jpg" alt="Doboș Cezar — fotografie 2" loading="lazy"></button>
+                    <button class="g-item reveal-img" style="--d:.2s"><img src="poze/cezar4.jpg" alt="Doboș Cezar — fotografie 3" loading="lazy"></button>
+                    <button class="g-item reveal-img" style="--d:.3s"><img src="poze/cezar6.jpg" alt="Doboș Cezar — fotografie 4" loading="lazy"></button>
+                    <button class="g-item reveal-img" style="--d:.1s"><img src="poze/ce6.jpeg" alt="Doboș Cezar — fotografie 5" loading="lazy"></button>
+                    <button class="g-item reveal-img" style="--d:.2s"><img src="poze/cezar1.jpeg" alt="Doboș Cezar — fotografie 6" loading="lazy"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PREMII ===== -->
+        <section class="section awards" style="padding-top:0">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow reveal"><span class="text-ro">Premii</span><span class="text-en">Awards</span></span>
+                        <h2 class="h-display reveal" style="--d:.1s">
+                            <span class="text-ro">Recunoaștere <em>națională</em> și internațională</span>
+                            <span class="text-en"><em>National</em> &amp; international recognition</span>
+                        </h2>
+                    </div>
+                    <a href="awards.html" class="btn btn-ghost reveal">
+                        <span class="text-ro">Toate premiile</span>
+                        <span class="text-en">All awards</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="award-list">
+                    <div class="award-row reveal">
+                        <div class="award-medal"><i class="fa-solid fa-trophy"></i></div>
+                        <div>
+                            <h3 class="award-title"><span class="text-ro">Premiul I — Concursul Național „Primăvara Artelor"</span><span class="text-en">1st Prize — "Primăvara Artelor" National Competition</span></h3>
+                            <p class="award-loc">Bacău</p>
+                        </div>
+                        <span class="award-date"><span class="text-ro">28 Aprilie 2018</span><span class="text-en">April 28, 2018</span></span>
+                    </div>
+                    <div class="award-row reveal" style="--d:.08s">
+                        <div class="award-medal"><i class="fa-solid fa-trophy"></i></div>
+                        <div>
+                            <h3 class="award-title"><span class="text-ro">Premiul I — Concursul Interjudețean „Noelia Prisecaru"</span><span class="text-en">1st Prize — "Noelia Prisecaru" Intercounty Competition</span></h3>
+                            <p class="award-loc"><span class="text-ro">Liceul de Artă „Gheorghe Tătărescu" Focșani</span><span class="text-en">"Gheorghe Tătărescu" Art High School Focșani</span></p>
+                        </div>
+                        <span class="award-date"><span class="text-ro">8 Iunie 2018</span><span class="text-en">June 8, 2018</span></span>
+                    </div>
+                    <div class="award-row reveal" style="--d:.16s">
+                        <div class="award-medal silver"><i class="fa-solid fa-medal"></i></div>
+                        <div>
+                            <h3 class="award-title"><span class="text-ro">Premiul Special al Juriului pentru Interpretare</span><span class="text-en">Special Jury Prize for Interpretation</span></h3>
+                            <p class="award-loc"><span class="text-ro">Concursul Interjudețean „Noelia Prisecaru" — Focșani</span><span class="text-en">"Noelia Prisecaru" Intercounty Competition — Focșani</span></p>
+                        </div>
+                        <span class="award-date"><span class="text-ro">8 Iunie 2018</span><span class="text-en">June 8, 2018</span></span>
+                    </div>
+                    <div class="award-row reveal" style="--d:.24s">
+                        <div class="award-medal bronze"><i class="fa-solid fa-medal"></i></div>
+                        <div>
+                            <h3 class="award-title"><span class="text-ro">Premiul III — Concursul Național de Interpretare „Lira de Aur"</span><span class="text-en">3rd Prize — "Lira de Aur" National Interpretation Competition</span></h3>
+                            <p class="award-loc">Bacău</p>
+                        </div>
+                        <span class="award-date"><span class="text-ro">3 Iunie 2018</span><span class="text-en">June 3, 2018</span></span>
+                    </div>
+                    <div class="award-row reveal" style="--d:.32s">
+                        <div class="award-medal bronze"><i class="fa-solid fa-medal"></i></div>
+                        <div>
+                            <h3 class="award-title"><span class="text-ro">Premiul III — Festivalul Internațional de Chitară Clasică (Ed. 18)</span><span class="text-en">3rd Prize — International Classical Guitar Festival (18th Ed.)</span></h3>
+                            <p class="award-loc"><span class="text-ro">Academia Națională de Muzică „Gheorghe Dima" Cluj-Napoca</span><span class="text-en">"Gheorghe Dima" National Music Academy Cluj-Napoca</span></p>
+                        </div>
+                        <span class="award-date"><span class="text-ro">Septembrie 2019</span><span class="text-en">September 2019</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section class="section contact" id="contact" style="padding-top:0">
+            <div class="container">
+                <div class="contact-wrap reveal">
+                    <div>
+                        <span class="eyebrow">Contact</span>
+                        <h2 class="h-display">
+                            <span class="text-ro">Hai să facem <em>muzică</em> împreună</span>
+                            <span class="text-en">Let's make <em>music</em> together</span>
+                        </h2>
+                        <p class="lead" style="margin-top:20px">
+                            <span class="text-ro">Recitaluri, evenimente private, colaborări sau lecții — scrie-mi sau sună-mă.</span>
+                            <span class="text-en">Recitals, private events, collaborations or lessons — write or call me.</span>
+                        </p>
+                        <div class="socials">
+                            <a class="social" href="https://www.facebook.com/profile.php?id=100011245302227&locale=ro_RO" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a class="social" href="https://www.instagram.com/cezar_ces/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-list">
+                        <a class="contact-item" href="tel:+40774059752">
+                            <span class="ico"><i class="fa-solid fa-phone"></i></span>
+                            <div><small><span class="text-ro">Telefon</span><span class="text-en">Phone</span></small><span class="v">0774 059 752</span></div>
+                            <i class="fa-solid fa-arrow-up-right arrow"></i>
+                        </a>
+                        <a class="contact-item" href="mailto:cezardobos2@gmail.com">
+                            <span class="ico"><i class="fa-solid fa-envelope"></i></span>
+                            <div><small>Email</small><span class="v">cezardobos2@gmail.com</span></div>
+                            <i class="fa-solid fa-arrow-up-right arrow"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <span class="brand-name">Doboș Cezar</span>
+            <p>© <span id="an">2026</span> Doboș Cezar · <span class="text-ro">Toate drepturile rezervate</span><span class="text-en">All rights reserved</span></p>
+            <a href="#top" class="to-top"><span class="text-ro">Sus</span><span class="text-en">Back to top</span> <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="modal-poza" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Galerie">
+        <button class="modal-btn inchide" aria-label="Închide"><i class="fa-solid fa-xmark"></i></button>
+        <button class="modal-btn modal-prev" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <img class="modal-content" id="img-mare" alt="">
+        <button class="modal-btn modal-next" aria-label="Următor"><i class="fa-solid fa-chevron-right"></i></button>
         <div id="text-descriere"></div>
     </div>
-    <div class="container-buton-more">
-        <a href="gallery.html" class="btn-vezi-mai-mult">
-            <span class="text-ro">Mai multe</span>
-            <span class="text-en">See More</span>
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
-    </div>
-
-
-    <div class="awards">
-
-        <span class="subtitlu">
-            <span class="text-ro">Premii</span>
-            <span class="text-en">Awards</span>
-        </span>
-
-
-        <div class="premiere-container">
-
-            <div class="card-premiu">
-                <div class="icon-zona">
-                    <i class="fa-solid fa-trophy"></i>
-                </div>
-                <div class="text-zona">
-                    <span class="data-premiu">
-                        <span class="text-ro">28 Aprilie 2018</span>
-                        <span class="text-en">April 28, 2018</span>
-                    </span>
-                    <h3 class="titlu-premiu">
-                        <span class="text-ro">Premiul I - Concursul Național “Primăvara Artelor”</span>
-                        <span class="text-en">1st Prize - “Primăvara Artelor” National Competition</span>
-                    </h3>
-                    <p class="locatie-premiu">Bacău</p>
-                </div>
-            </div>
-
-            <div class="card-premiu">
-                <div class="icon-zona">
-                    <i class="fa-solid fa-trophy"></i>
-                </div>
-                <div class="text-zona">
-                    <span class="data-premiu">
-                        <span class="text-ro">8 Iunie 2018</span>
-                        <span class="text-en">June 8, 2018</span>
-                    </span>
-                    <h3 class="titlu-premiu">
-                        <span class="text-ro">Premiul I - Concursul Interjudețean “Noelia Prisecaru”</span>
-                        <span class="text-en">1st Prize - “Noelia Prisecaru” Intercounty Competition</span>
-                    </h3>
-                    <p class="locatie-premiu">
-                        <span class="text-ro">Liceul de Artă “Gheorghe Tătărescu” Focșani</span>
-                        <span class="text-en">“Gheorghe Tătărescu” Art High School Focșani</span>
-                    </p>
-                </div>
-            </div>
-
-            <div class="card-premiu">
-                <div class="icon-zona">
-                    <i class="fa-solid fa-medal"></i>
-                </div>
-                <div class="text-zona">
-                    <span class="data-premiu">
-                        <span class="text-ro">8 Iunie 2018</span>
-                        <span class="text-en">June 8, 2018</span>
-                    </span>
-                    <h3 class="titlu-premiu">
-                        <span class="text-ro">Premiul Special al Juriului pentru Interpretare</span>
-                        <span class="text-en">Special Jury Prize for Interpretation</span>
-                    </h3>
-                    <p class="locatie-premiu">
-                        <span class="text-ro">Concursul Interjudețean “Noelia Prisecaru” - Focșani</span>
-                        <span class="text-en">“Noelia Prisecaru” Intercounty Competition - Focșani</span>
-                    </p>
-                </div>
-            </div>
-
-            <div class="card-premiu">
-                <div class="icon-zona">
-                    <i class="fa-solid fa-medal"></i>
-                </div>
-                <div class="text-zona">
-                    <span class="data-premiu">
-                        <span class="text-ro">3 Iunie 2018</span>
-                        <span class="text-en">June 3, 2018</span>
-                    </span>
-                    <h3 class="titlu-premiu">
-                        <span class="text-ro">Premiul III - Concursul Național de Interpretare “Lira de Aur”</span>
-                        <span class="text-en">3rd Prize - “Lira de Aur” National Interpretation Competition</span>
-                    </h3>
-                    <p class="locatie-premiu">Bacău</p>
-                </div>
-            </div>
-
-            <div class="card-premiu">
-                <div class="icon-zona">
-                    <i class="fa-solid fa-medal"></i>
-                </div>
-                <div class="text-zona">
-                    <span class="data-premiu">
-                        <span class="text-ro">Septembrie 2019</span>
-                        <span class="text-en">September 2019</span>
-                    </span>
-                    <h3 class="titlu-premiu">
-                        <span class="text-ro">Premiul III - Festivalul Internațional de Chitară Clasică (Ed. 18)</span>
-                        <span class="text-en">3rd Prize - International Classical Guitar Festival (18th Ed.)</span>
-                    </h3>
-                    <p class="locatie-premiu">
-                        <span class="text-ro">Academia Națională de Muzică “Gheorghe Dima” Cluj-Napoca</span>
-                        <span class="text-en">“Gheorghe Dima” National Music Academy Cluj-Napoca</span>
-                    </p>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="container-buton-more">
-            <a href="awards.html" class="btn-vezi-mai-mult">
-                <span class="text-ro">Mai multe</span>
-                <span class="text-en">See More</span>
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
-
-    </div>
-
-    <div class="contact">
-
-
-        <h1 class="subtitluW">Contact</h1>
-
-        <p class="text-simplu">
-            <span class="text-ro">Telefon:</span>
-            <span class="text-en">Phone:</span>
-            <br>0774 059 752
-        </p>
-        <p class="text-simplu">Email:<br>cezardobos2@gmail.com</p>
-        <div id="container1">
-            <div id="sc-box1">
-                <div id="facebook1">
-                    <a href="https://www.facebook.com/profile.php?id=100011245302227&locale=ro_RO" target="_blank">
-                        <i class="fa-brands fa-facebook-f"></i>
-                    </a>
-                </div>
-
-                <div id="instagram1">
-                    <a href=https://www.instagram.com/cezar_ces/ target="_blank">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-
-                </div>
-
-
-
-
-                <i class="fa-brands fa-youtube" id="youtube1"></i>
-
-            </div>
-
-
-        </div>
-
-        <p class="footer">Dobos Cezar © All rights reserved</p>
-    </div>
-
-
-
-    <script>
-
-        // 1. Luăm elementele de care avem nevoie
-        var modal = document.getElementById("modal-poza");
-        var imgMare = document.getElementById("img-mare");
-        var textDescriere = document.getElementById("text-descriere");
-
-        // Selectăm toate imaginile din galerie care sunt în interiorul clasei .card-poza
-        var imaginiGalerie = document.querySelectorAll(".card-poza img");
-
-        // 2. Adăugăm funcția de click pe fiecare poză
-        imaginiGalerie.forEach(function (img) {
-            img.onclick = function () {
-                modal.style.display = "block"; // Arată fereastra
-                imgMare.src = this.src; // Pune poza pe care am dat click în fereastră
-                textDescriere.innerHTML = this.alt; // Opțional: pune textul 'alt' ca descriere
-            }
-        });
-
-        // 3. Funcția pentru butonul X (închidere)
-        var span = document.getElementsByClassName("inchide")[0];
-        span.onclick = function () {
-            modal.style.display = "none";
-        }
-
-        // 4. (Opțional) Închide dacă dai click oriunde în afara pozei (pe fundalul negru)
-        modal.onclick = function (event) {
-            if (event.target === modal) {
-                modal.style.display = "none";
-            }
-        }
-
-
-
-        function toggleMobileMenu() {
-            var menu = document.getElementById("mobileMenu");
-            // Dacă meniul e deschis (are width 100%), îl închidem (width 0)
-            if (menu.style.width === "100%") {
-                menu.style.width = "0";
-            } else {
-                // Altfel îl deschidem
-                menu.style.width = "100%";
-            }
-        }
-
-
-    </script>
 
     <script src="script.js"></script>
-
 </body>
-
 
 </html>
