@@ -172,7 +172,37 @@
         return paths.reduce(function (p, path) { return p.then(function () { return deleteFile(path); }); }, Promise.resolve());
     }
 
-    function eventFiles(ev) { return [ev.image].concat(ev.photos || []).filter(Boolean); }
+    function isLocal(p) { return typeof p === 'string' && p.indexOf(PHOTO_DIR + '/') === 0; }
+    function eventFiles(ev) { return [ev.image].concat(ev.photos || [], (ev.videos || []).filter(isLocal)).filter(Boolean); }
+
+    /* ---------- video ---------- */
+    var MAX_VIDEO = 60 * 1024 * 1024;
+
+    // Acceptă doar YouTube / Vimeo; întoarce linkul curățat sau null
+    function videoLink(u) {
+        u = String(u || '').trim();
+        if (!u) return null;
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        var url;
+        try { url = new URL(u); } catch (e) { return null; }
+        var h = url.hostname.replace(/^www\./, '').replace(/^m\./, '');
+        if (h === 'youtu.be' && /^\/[\w-]{11}/.test(url.pathname)) return url.href;
+        if ((h === 'youtube.com' || h === 'youtube-nocookie.com') && (url.searchParams.get('v') || /^\/(embed|shorts|live)\/[\w-]{11}/.test(url.pathname))) return url.href;
+        if (h === 'vimeo.com' && /^\/(\d+)/.test(url.pathname)) return url.href;
+        return null;
+    }
+
+    function uploadVideo(file, evId, n) {
+        var m = /\.(mp4|webm|mov|m4v)$/i.exec(file.name);
+        var ext = m ? m[1].toLowerCase() : 'mp4';
+        var path = PHOTO_DIR + '/' + evId + '/' + Date.now().toString(36) + '-v' + n + '.' + ext;
+        return file.arrayBuffer().then(function (buf) {
+            return putWithRetry(API + '/contents/' + path, { message: 'Events: video ' + evId, content: bytesToB64(new Uint8Array(buf)), branch: BRANCH }, 3);
+        }).then(function (r) {
+            if (!r.ok) return ghFail(r, 'Încărcarea videoului ' + file.name + ' a eșuat');
+            return path;
+        });
+    }
 
     /* ---------- listă ---------- */
     function sorted(events) {
@@ -219,7 +249,8 @@
             var place = document.createElement('p');
             place.className = 'event-place';
             var nPhotos = (ev.image ? 1 : 0) + (ev.photos ? ev.photos.length : 0);
-            place.textContent = (ev.location || 'Fără locație') + ' · ' + nPhotos + ' poze';
+            var nVideos = ev.videos ? ev.videos.length : 0;
+            place.textContent = (ev.location || 'Fără locație') + ' · ' + nPhotos + ' poze' + (nVideos ? ' · ' + nVideos + ' video' : '');
             txt.appendChild(place);
 
             var actions = document.createElement('div');
@@ -286,9 +317,32 @@
         });
     }
 
+    function renderVideos() {
+        var box = $('videos-current');
+        box.textContent = '';
+        draft.videos.forEach(function (v, i) {
+            var chip = document.createElement('div');
+            chip.className = 'admin-chip';
+            var label = document.createElement('span');
+            label.textContent = (isLocal(v) ? '🎬 ' : '▶ ') + (isLocal(v) ? v.split('/').pop() : v.replace(/^https?:\/\/(www\.)?/, ''));
+            var x = document.createElement('button');
+            x.type = 'button';
+            x.setAttribute('aria-label', 'Elimină videoul');
+            x.textContent = '×';
+            x.addEventListener('click', function () {
+                if (isLocal(v)) removed.push(v);
+                draft.videos.splice(i, 1);
+                renderVideos();
+            });
+            chip.appendChild(label);
+            chip.appendChild(x);
+            box.appendChild(chip);
+        });
+    }
+
     function resetForm() {
         editing = null;
-        draft = { image: '', photos: [] };
+        draft = { image: '', photos: [], videos: [] };
         removed = [];
         form.reset();
         $('form-title').textContent = 'Eveniment nou';
@@ -296,6 +350,7 @@
         $('form-card').hidden = true;
         $('new-btn').hidden = false;
         renderPhotos();
+        renderVideos();
     }
 
     $('new-btn').addEventListener('click', function () {
@@ -308,7 +363,7 @@
 
     function startEdit(ev) {
         editing = ev;
-        draft = { image: ev.image || '', photos: (ev.photos || []).slice() };
+        draft = { image: ev.image || '', photos: (ev.photos || []).slice(), videos: (ev.videos || []).slice() };
         removed = [];
         form.reset();
         ['date', 'time', 'title_ro', 'title_en', 'location', 'participants', 'description_ro', 'description_en', 'link'].forEach(function (n) {
@@ -319,6 +374,7 @@
         $('form-card').hidden = false;
         $('new-btn').hidden = true;
         renderPhotos();
+        renderVideos();
         say('');
         $('form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -347,11 +403,27 @@
         if (ev.link && !/^https?:\/\//i.test(ev.link)) ev.link = 'https://' + ev.link;
         if (ev.link && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(ev.link)) return say('Linkul nu pare valid.', 'err');
 
+        // linkuri video noi
+        var newLinks = [];
+        var lines = form.elements.video_links.value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+        for (var li = 0; li < lines.length; li++) {
+            var ok = videoLink(lines[li]);
+            if (!ok) return say('Linkul video „' + lines[li] + '” nu e YouTube sau Vimeo.', 'err');
+            newLinks.push(ok);
+        }
+        // fișiere video noi
+        var videoFiles = Array.prototype.slice.call($('video-files').files);
+        for (var vi = 0; vi < videoFiles.length; vi++) {
+            if (!/\.(mp4|webm|mov|m4v)$/i.test(videoFiles[vi].name)) return say('„' + videoFiles[vi].name + '” nu e un format video acceptat (MP4, MOV, M4V sau WebM).', 'err');
+            if (videoFiles[vi].size > MAX_VIDEO) return say('„' + videoFiles[vi].name + '” are ' + Math.round(videoFiles[vi].size / 1048576) + ' MB; maximul e 60 MB. Fie îl micșorezi (filmează în 1080p sau 720p), fie îl pui pe YouTube și lipești linkul.', 'err');
+        }
+
         var mainFile = $('main-photo').files[0] || null;
         var newFiles = Array.prototype.slice.call($('more-photos').files);
         var toRemove = removed.slice();
         var image = draft.image;
         var photos = draft.photos.slice();
+        var videos = draft.videos.concat(newLinks);
         var uploaded = [];
         var btn = $('submit-btn');
         btn.disabled = true;
@@ -374,9 +446,17 @@
             }).then(function (path) { uploaded.push(path); photos.push(path); });
         });
 
+        videoFiles.forEach(function (f, i) {
+            steps = steps.then(function () {
+                say('Se încarcă videoul… (' + (i + 1) + '/' + videoFiles.length + ', ' + Math.round(f.size / 1048576) + ' MB). Nu închide pagina.');
+                return uploadVideo(f, ev.id, i + 1);
+            }).then(function (path) { uploaded.push(path); videos.push(path); });
+        });
+
         steps.then(function () {
             ev.image = image;
             ev.photos = photos;
+            ev.videos = videos;
             Object.keys(ev).forEach(function (k) { if (ev[k] === '' || (Array.isArray(ev[k]) && !ev[k].length)) delete ev[k]; });
             say('Se salvează…');
             var events = editing

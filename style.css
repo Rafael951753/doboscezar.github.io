@@ -863,3 +863,22 @@ body.lb-open { overflow: hidden; }
   .event-info dt { padding-top: 10px; }
   .event-mini { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 }
+
+/* ---------- evenimente: video ---------- */
+.event-videos { padding: 0 22px 24px; }
+.event-video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.event-video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--border-strong); }
+.event-video video, .event-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.event-video-play { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: radial-gradient(circle at 50% 40%, rgba(217,164,108,.18), rgba(12,11,10,.9) 70%), var(--bg-2); color: var(--text); cursor: pointer; }
+.event-video-play i { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: #1b130b; font-size: 22px; padding-left: 4px; transition: transform .4s var(--ease); }
+.event-video-play:hover i { transform: scale(1.08); }
+.event-video-cap { font-size: 13px; color: var(--text-2); padding: 0 14px; text-align: center; }
+@media (max-width: 560px) { .event-videos { padding: 0 14px 20px; } .event-video-grid { grid-template-columns: 1fr; } }
+
+/* ---------- admin: video ---------- */
+.admin-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-chips:empty { display: none; }
+.admin-chip { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 6px 8px 6px 14px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid var(--border-strong); font-size: 13px; color: var(--text-2); }
+.admin-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 52vw; }
+.admin-chip button { width: 22px; height: 22px; border-radius: 50%; background: rgba(12,11,10,.85); color: #fff; font-size: 15px; line-height: 1; display: grid; place-items: center; }
+.admin-chip button:hover { background: #c0453b; }

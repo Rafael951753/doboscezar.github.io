@@ -87,10 +87,77 @@
         lb.querySelector('.lb-close').focus();
     }
 
+    /* ---------- video ---------- */
+    // YouTube / Vimeo (la click) sau fișier de pe site (cu sunet, controale)
+    function parseVideo(u) {
+        if (typeof u !== 'string') return null;
+        if (/^evenimente\/[\w\-\/.]+\.(mp4|webm|mov|m4v)$/i.test(u) && u.indexOf('..') < 0) return { type: 'file', src: u };
+        var url;
+        try { url = new URL(u); } catch (e) { return null; }
+        if (!/^https?:$/.test(url.protocol)) return null;
+        var h = url.hostname.replace(/^www\./, '').replace(/^m\./, '');
+        var id = null;
+        if (h === 'youtu.be') id = url.pathname.slice(1, 12);
+        else if (h === 'youtube.com' || h === 'youtube-nocookie.com') {
+            id = url.searchParams.get('v');
+            var m = url.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{11})/);
+            if (!id && m) id = m[1];
+        }
+        if (id && /^[\w-]{11}$/.test(id)) return { type: 'youtube', id: id };
+        if (h === 'vimeo.com') {
+            var vm = url.pathname.match(/^\/(\d+)/);
+            if (vm) return { type: 'vimeo', id: vm[1] };
+        }
+        return null;
+    }
+
+    function videoNode(v, title, resets) {
+        var wrap = el('div', 'event-video');
+        if (v.type === 'file') {
+            var vid = el('video');
+            vid.controls = true;
+            vid.preload = 'metadata';
+            vid.setAttribute('playsinline', '');
+            vid.src = v.src;
+            wrap.appendChild(vid);
+            resets.push(function () { vid.pause(); });
+            return wrap;
+        }
+        var name = v.type === 'youtube' ? 'YouTube' : 'Vimeo';
+        function facade() {
+            wrap.textContent = '';
+            var b = el('button', 'event-video-play');
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Video: ' + title);
+            b.appendChild(el('i', 'fa-solid fa-play'));
+            var cap = el('span', 'event-video-cap');
+            cap.appendChild(el('span', 'text-ro', 'Pornește videoul · se încarcă de la ' + name));
+            cap.appendChild(el('span', 'text-en', 'Play video · loads from ' + name));
+            b.appendChild(cap);
+            b.addEventListener('click', function () {
+                wrap.textContent = '';
+                var f = el('iframe');
+                f.src = v.type === 'youtube'
+                    ? 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0'
+                    : 'https://player.vimeo.com/video/' + v.id + '?autoplay=1&dnt=1';
+                f.title = title;
+                f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+                f.allowFullscreen = true;
+                f.referrerPolicy = 'strict-origin-when-cross-origin';
+                wrap.appendChild(f);
+            });
+            wrap.appendChild(b);
+        }
+        facade();
+        resets.push(facade);   // la închiderea cardului oprim videoul
+        return wrap;
+    }
+
     /* ---------- card ---------- */
     var uid = 0;
     function card(ev) {
         var id = 'ev-more-' + (++uid);
+        var resets = [];
         var d = parseDate(ev.date);
         var art = el('article', 'event reveal vizibil');
 
@@ -204,6 +271,17 @@
             gal.appendChild(mini);
             inner.appendChild(gal);
         }
+
+        /* video */
+        var vids = (Array.isArray(ev.videos) ? ev.videos : []).map(parseVideo).filter(Boolean);
+        if (vids.length) {
+            var vbox = el('div', 'event-videos');
+            vbox.appendChild(bi('h4', 'event-gallery-title', 'Video', 'Video'));
+            var vgrid = el('div', 'event-video-grid');
+            vids.forEach(function (v) { vgrid.appendChild(videoNode(v, ev.title_ro, resets)); });
+            vbox.appendChild(vgrid);
+            inner.appendChild(vbox);
+        }
         moreEl.appendChild(inner);
         art.appendChild(moreEl);
 
@@ -211,7 +289,7 @@
             var open = !art.classList.contains('open');
             art.classList.toggle('open', open);
             head.setAttribute('aria-expanded', open ? 'true' : 'false');
-            if (open) moreEl.removeAttribute('inert'); else moreEl.setAttribute('inert', '');
+            if (open) moreEl.removeAttribute('inert'); else { moreEl.setAttribute('inert', ''); resets.forEach(function (f) { f(); }); }
         });
         return art;
     }
