@@ -20,6 +20,19 @@
         "evenimente/spargatorul-de-nuci-2026/mxwcqk5v-4.jpg",
         "evenimente/spargatorul-de-nuci-2026/mxwcqo8d-5.jpg"
       ]
+    },
+    {
+      "id": "interplay-rvq-2026",
+      "date": "2026-11-22",
+      "time": "18:00",
+      "title_ro": "Interplay — Concert RVQ feat. UNAGE Guitar Orchestra",
+      "title_en": "Interplay — RVQ concert feat. UNAGE Guitar Orchestra",
+      "location": "Iași, UNAGE",
+      "participants": "Radu Vâlcu Quintet (RVQ)\nUNAGE Guitar Orchestra",
+      "description_ro": "Concert Interplay al Radu Vâlcu Quintet, alături de UNAGE Guitar Orchestra. Proiect co-finanțat de Administrația Fondului Cultural Național.",
+      "description_en": "Interplay concert by the Radu Vâlcu Quintet, together with the UNAGE Guitar Orchestra. Project co-financed by the Administration of the National Cultural Fund.",
+      "image": "evenimente/interplay-rvq-2026/afis.webp",
+      "photos": []
     }
   ]
 }
