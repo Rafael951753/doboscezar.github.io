@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <title>Admin evenimente</title>
+    <meta name="theme-color" content="#0c0b0a">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="limba-ro">
+    <header class="nav scrolled">
+        <div class="container">
+            <a href="index.html" class="brand" aria-label="Doboș Cezar">
+                <span class="brand-mark">DC</span>
+                <span class="brand-name">Doboș Cezar</span>
+            </a>
+            <a href="events.html" class="btn btn-ghost admin-top">Vezi pagina publică</a>
+        </div>
+    </header>
+
+    <main class="legal-page">
+        <div class="container">
+            <h1>Admin evenimente</h1>
+            <p id="msg" class="admin-msg" hidden></p>
+
+            <section id="login" class="legal-card" hidden>
+                <h2>Autentificare</h2>
+                <p>Lipește tokenul tău GitHub (fine-grained, doar pe acest repo, drept „Contents: Read and write”). Rămâne doar în acest browser și nu este trimis nicăieri altundeva decât la GitHub.</p>
+                <form id="login-form" class="admin-form" autocomplete="off">
+                    <label>Token GitHub
+                        <input id="token" type="password" autocomplete="off" spellcheck="false" required>
+                    </label>
+                    <label class="admin-check"><input id="remember" type="checkbox"> Ține-mă minte pe acest calculator</label>
+                    <button type="submit" class="btn btn-primary">Intră</button>
+                </form>
+            </section>
+
+            <section id="panel" hidden>
+                <div class="legal-card">
+                    <h2 id="form-title">Adaugă eveniment</h2>
+                    <form id="add-form" class="admin-form">
+                        <div class="admin-grid">
+                            <label>Data *<input name="date" type="date" required></label>
+                            <label>Ora<input name="time" type="text" maxlength="20" placeholder="19:00"></label>
+                        </div>
+                        <label>Titlu (română) *<input name="title_ro" type="text" maxlength="140" required></label>
+                        <label>Titlu (engleză)<input name="title_en" type="text" maxlength="140"></label>
+                        <label>Locație<input name="location" type="text" maxlength="140" placeholder="Sala, oraș"></label>
+                        <label>Descriere (română)<textarea name="description_ro" rows="3" maxlength="600"></textarea></label>
+                        <label>Descriere (engleză)<textarea name="description_en" rows="3" maxlength="600"></textarea></label>
+                        <label>Link (bilete / detalii)<input name="link" type="url" maxlength="300" placeholder="https://"></label>
+                        <div class="admin-photos">
+                            <h3>Poză principală (afiș)</h3>
+                            <div id="main-current" class="admin-thumbs"></div>
+                            <label>Alege poza principală<input id="main-photo" type="file" accept="image/*"></label>
+                            <h3>Poze din eveniment</h3>
+                            <p class="admin-hint">Le poți adăuga și după eveniment, din „Editează”.</p>
+                            <div id="photos-current" class="admin-thumbs"></div>
+                            <label>Adaugă poze (mai multe deodată)<input id="more-photos" type="file" accept="image/*" multiple></label>
+                        </div>
+                        <div class="admin-actions">
+                            <button type="submit" id="submit-btn" class="btn btn-primary">Adaugă</button>
+                            <button type="button" id="cancel-edit" class="btn btn-ghost" hidden>Anulează editarea</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="legal-card admin-list-card">
+                    <h2>Evenimente (<span id="count">0</span>)</h2>
+                    <div id="list"></div>
+                    <button type="button" id="logout" class="btn btn-ghost admin-logout">Deconectare</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Evenimente și recitaluri — Doboș Cezar, chitarist clasic.">
+    <title>Evenimente — Doboș Cezar</title>
+    <meta name="theme-color" content="#0c0b0a">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="nav scrolled">
+        <div class="container">
+            <a href="index.html" class="brand" aria-label="Doboș Cezar">
+                <span class="brand-mark">DC</span>
+                <span class="brand-name">Doboș Cezar</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><span class="text-ro">Acasă</span><span class="text-en">Home</span></a></li>
+                <li><a href="gallery.html"><span class="text-ro">Galerie</span><span class="text-en">Gallery</span></a></li>
+                <li><a href="awards.html"><span class="text-ro">Premii</span><span class="text-en">Awards</span></a></li>
+                <li><a href="events.html" class="active"><span class="text-ro">Evenimente</span><span class="text-en">Events</span></a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="lang-switch" role="group" aria-label="Limbă / Language">
+                    <button class="steag" data-lang="ro">RO</button>
+                    <button class="steag" data-lang="en">EN</button>
+                </div>
+                <button class="burger" aria-label="Meniu" aria-expanded="false"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Meniu mobil">
+        <a href="index.html" class="m-link"><small>01</small><span class="text-ro">Acasă</span><span class="text-en">Home</span></a>
+        <a href="gallery.html" class="m-link"><small>02</small><span class="text-ro">Galerie</span><span class="text-en">Gallery</span></a>
+        <a href="awards.html" class="m-link"><small>03</small><span class="text-ro">Premii</span><span class="text-en">Awards</span></a>
+        <a href="events.html" class="m-link active"><small>04</small><span class="text-ro">Evenimente</span><span class="text-en">Events</span></a>
+        <div class="lang-switch" role="group" aria-label="Limbă / Language">
+            <button class="steag" data-lang="ro">RO</button>
+            <button class="steag" data-lang="en">EN</button>
+        </div>
+    </nav>
+
+    <main class="legal-page" id="top">
+        <div class="container events-wrap">
+            <span class="eyebrow"><span class="text-ro">Calendar</span><span class="text-en">Calendar</span></span>
+            <h1><span class="text-ro">Evenimente</span><span class="text-en">Events</span></h1>
+            <p class="updated"><span class="text-ro">Recitaluri, concerte și alte apariții.</span><span class="text-en">Recitals, concerts and other appearances.</span></p>
+
+            <h2 class="events-h"><span class="text-ro">Urmează</span><span class="text-en">Upcoming</span></h2>
+            <div id="events-upcoming" class="events-list"></div>
+            <p id="events-empty" class="events-empty" hidden><span class="text-ro">Momentan nu sunt evenimente programate. Revino în curând!</span><span class="text-en">No events scheduled right now. Check back soon!</span></p>
+            <p id="events-error" class="events-empty" hidden><span class="text-ro">Nu am putut încărca evenimentele. Încearcă din nou mai târziu.</span><span class="text-en">Could not load events. Please try again later.</span></p>
+
+            <div id="events-past-wrap" hidden>
+                <h2 class="events-h"><span class="text-ro">Evenimente trecute</span><span class="text-en">Past events</span></h2>
+                <div id="events-past" class="events-list past"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <span class="brand-name">Doboș Cezar</span>
+            <p>© <span id="an">2026</span> Doboș Cezar · <span class="text-ro">Toate drepturile rezervate</span><span class="text-en">All rights reserved</span></p>
+            <a href="#top" class="to-top"><span class="text-ro">Sus</span><span class="text-en">Back to top</span> <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+        <div class="container">
+            <div class="footer-legal">
+                <nav aria-label="Legal">
+                    <a href="privacy.html"><span class="text-ro">Confidențialitate</span><span class="text-en">Privacy</span></a>
+                    <a href="terms.html"><span class="text-ro">Termeni</span><span class="text-en">Terms</span></a>
+                    <a href="privacy.html#cookies">Cookie-uri</a>
+                    <button type="button" data-dc-cookies-open><span class="text-ro">Setări cookie</span><span class="text-en">Cookie settings</span></button>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="events.js"></script>
+    <script src="cookies.js"></script>
+</body>
+
+</html>
