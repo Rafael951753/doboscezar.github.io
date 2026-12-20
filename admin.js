@@ -311,7 +311,7 @@
         draft = { image: ev.image || '', photos: (ev.photos || []).slice() };
         removed = [];
         form.reset();
-        ['date', 'time', 'title_ro', 'title_en', 'location', 'description_ro', 'description_en', 'link'].forEach(function (n) {
+        ['date', 'time', 'title_ro', 'title_en', 'location', 'participants', 'description_ro', 'description_en', 'link'].forEach(function (n) {
             form.elements[n].value = ev[n] || '';
         });
         $('form-title').textContent = 'Editează: ' + ev.title_ro;
@@ -337,6 +337,7 @@
             title_ro: v('title_ro'),
             title_en: v('title_en'),
             location: v('location'),
+            participants: v('participants'),
             description_ro: v('description_ro'),
             description_en: v('description_en'),
             link: v('link')

@@ -810,30 +810,16 @@ body.lb-open { overflow: hidden; }
 .event.open .event-more { grid-template-rows: 1fr; }
 .event-more-inner { overflow: hidden; min-height: 0; }
 
-/* poza principală sus, cu fade în culoarea fundalului, de jos în sus */
-.event-cover { position: relative; display: block; width: 100%; height: 280px; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; background: var(--bg-2); }
-.event-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-.event-cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, var(--surface) 0%, rgba(25,23,20,.75) 28%, rgba(25,23,20,0) 70%); }
-.event-count { position: absolute; right: 14px; top: 14px; z-index: 1; padding: 4px 12px; border-radius: 999px; background: rgba(12,11,10,.75); font-size: 12px; color: var(--accent-2); }
 
-.event-details { padding: 6px 22px 22px; }
-.event.has-cover .event-details { margin-top: -54px; position: relative; z-index: 1; }
-.event-when { margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; color: var(--accent-2); }
-.event-desc { margin: 0 0 16px; color: var(--text-2); font-size: .95rem; line-height: 1.75; }
 .event-link { height: 42px; padding: 0 20px; font-size: 14px; }
-.event-mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 16px; }
-.event-mini button { aspect-ratio: 1; padding: 0; border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; cursor: zoom-in; background: var(--bg-2); transition: transform .4s var(--ease), border-color .3s; }
-.event-mini button:hover { transform: translateY(-2px); border-color: var(--accent); }
-.event-mini img { width: 100%; height: 100%; object-fit: cover; }
-.event-mini-label { margin: 18px 0 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
 .events-list.past .event-head { opacity: .8; }
 .events-empty { padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px dashed var(--border-strong); color: var(--text-2); text-align: center; }
 @media (max-width: 560px) {
   .event-head { grid-template-columns: 64px 1fr 22px; gap: 14px; padding: 14px; }
   .event-date strong { font-size: 1.6rem; }
   .event-title { font-size: 1.25rem; }
-  .event-cover { height: 220px; }
-  .event-details { padding: 6px 14px 18px; }
+
+
 }
 
 /* ---------- admin: listă ca pe site ---------- */
@@ -846,4 +832,34 @@ body.lb-open { overflow: hidden; }
 @media (max-width: 560px) {
   .admin-event .event-head { grid-template-columns: 64px 1fr; }
   .admin-event .admin-row-actions { grid-column: 1 / -1; }
+}
+
+/* ---------- evenimente: detalii (poză stânga, info dreapta, galerie jos) ---------- */
+.event-layout { display: grid; gap: 28px; padding: 8px 22px 22px; }
+.event-layout.has-cover { grid-template-columns: minmax(0, 300px) 1fr; align-items: start; }
+.event-cover { display: block; width: 100%; padding: 0; border: 1px solid var(--border-strong); border-radius: 16px; overflow: hidden; background: var(--bg-2); cursor: zoom-in; transition: transform .4s var(--ease), border-color .3s; }
+.event-cover:hover { transform: translateY(-2px); border-color: var(--accent); }
+.event-cover img { width: 100%; height: auto; display: block; }
+.event-info { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 14px 22px; align-content: start; }
+.event-info dt { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding-top: 3px; }
+.event-info dd { margin: 0; color: var(--text); font-size: 1rem; line-height: 1.7; }
+.event-desc { color: var(--text-2); font-size: .95rem; }
+.event-link-row { grid-column: 1 / -1; }
+.event-link { height: 42px; padding: 0 20px; font-size: 14px; }
+.event-gallery { padding: 0 22px 24px; }
+.event-gallery-title { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+.event-mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.event-mini button { aspect-ratio: 1; padding: 0; border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; cursor: zoom-in; background: var(--bg-2); transition: transform .4s var(--ease), border-color .3s; }
+.event-mini button:hover { transform: translateY(-2px); border-color: var(--accent); }
+.event-mini img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) {
+  .event-layout.has-cover { grid-template-columns: 1fr; }
+  .event-cover { max-width: 320px; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .event-layout { padding: 6px 14px 18px; gap: 20px; }
+  .event-gallery { padding: 0 14px 20px; }
+  .event-info { grid-template-columns: 1fr; gap: 2px; }
+  .event-info dt { padding-top: 10px; }
+  .event-mini { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 }

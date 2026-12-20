@@ -131,6 +131,9 @@
         moreEl.setAttribute('inert', '');
         var inner = el('div', 'event-more-inner');
 
+        var layout = el('div', 'event-layout');
+
+        /* poza de publicitate, în stânga */
         if (main) {
             var cover = el('button', 'event-cover');
             cover.type = 'button';
@@ -140,26 +143,31 @@
             img.alt = ev.title_ro;
             img.loading = 'lazy';
             cover.appendChild(img);
-            if (all.length > 1) {
-                var badge = el('span', 'event-count');
-                badge.appendChild(el('i', 'fa-regular fa-images'));
-                badge.appendChild(document.createTextNode(' ' + all.length));
-                cover.appendChild(badge);
-            }
             cover.addEventListener('click', function () { openLightbox(all, 0, cover); });
-            inner.appendChild(cover);
-            art.classList.add('has-cover');
+            layout.appendChild(cover);
+            layout.classList.add('has-cover');
         }
 
-        var details = el('div', 'event-details');
-        var when = el('p', 'event-when');
+        /* informațiile, în dreapta: Data / Locație / Participanți / Descriere */
+        var info = el('dl', 'event-info');
+        function row(labelRo, labelEn, valueNode) {
+            info.appendChild(bi('dt', null, labelRo, labelEn));
+            var dd = el('dd');
+            dd.appendChild(valueNode);
+            info.appendChild(dd);
+        }
+        var when = el('span');
         when.appendChild(bi('span', null,
             fmt(d, 'ro-RO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
             fmt(d, 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })));
-        if (ev.time) when.appendChild(el('span', null, '· ' + ev.time));
-        details.appendChild(when);
-
-        if (ev.description_ro) details.appendChild(bi('p', 'event-desc', ev.description_ro, ev.description_en));
+        if (ev.time) when.appendChild(document.createTextNode(' · ' + ev.time));
+        row('Data:', 'Date:', when);
+        if (ev.location) row('Locație:', 'Location:', document.createTextNode(ev.location));
+        if (ev.participants) {
+            var names = String(ev.participants).split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+            row('Participanți:', 'Participants:', document.createTextNode(names.join(' · ')));
+        }
+        if (ev.description_ro) row('Descriere:', 'Description:', bi('span', 'event-desc', ev.description_ro, ev.description_en));
 
         var url = safeUrl(ev.link);
         if (url) {
@@ -169,11 +177,17 @@
             a.rel = 'noopener noreferrer';
             a.appendChild(el('span', 'text-ro', 'Detalii'));
             a.appendChild(el('span', 'text-en', 'Details'));
-            details.appendChild(a);
+            var linkRow = el('div', 'event-link-row');
+            linkRow.appendChild(a);
+            info.appendChild(linkRow);
         }
+        layout.appendChild(info);
+        inner.appendChild(layout);
 
+        /* galeria, sub zona de mai sus */
         if (more.length) {
-            details.appendChild(bi('p', 'event-mini-label', 'Galerie', 'Gallery'));
+            var gal = el('div', 'event-gallery');
+            gal.appendChild(bi('h4', 'event-gallery-title', 'Galerie', 'Gallery'));
             var mini = el('div', 'event-mini');
             more.forEach(function (src, i) {
                 var b = el('button');
@@ -187,9 +201,9 @@
                 b.addEventListener('click', function () { openLightbox(all, (main ? 1 : 0) + i, b); });
                 mini.appendChild(b);
             });
-            details.appendChild(mini);
+            gal.appendChild(mini);
+            inner.appendChild(gal);
         }
-        inner.appendChild(details);
         moreEl.appendChild(inner);
         art.appendChild(moreEl);
 
