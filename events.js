@@ -88,28 +88,78 @@
     }
 
     /* ---------- card ---------- */
+    var uid = 0;
     function card(ev) {
+        var id = 'ev-more-' + (++uid);
         var d = parseDate(ev.date);
         var art = el('article', 'event reveal vizibil');
+
+        var main = safeImg(ev.image);
+        var more = (Array.isArray(ev.photos) ? ev.photos : []).map(safeImg).filter(Boolean);
+        var all = (main ? [main] : []).concat(more);
+
+        /* --- partea vizibilă: data, numele, locația --- */
+        var head = el('button', 'event-head');
+        head.type = 'button';
+        head.setAttribute('aria-expanded', 'false');
+        head.setAttribute('aria-controls', id);
 
         var date = el('div', 'event-date');
         date.appendChild(el('strong', null, String(d.getDate())));
         date.appendChild(bi('span', 'event-month', fmt(d, 'ro-RO', { month: 'short' }), fmt(d, 'en-GB', { month: 'short' })));
         date.appendChild(el('small', null, String(d.getFullYear())));
-        art.appendChild(date);
+        head.appendChild(date);
 
-        var body = el('div', 'event-body');
-        body.appendChild(bi('h3', null, ev.title_ro, ev.title_en));
+        var txt = el('div', 'event-text');
+        txt.appendChild(bi('h3', 'event-title', ev.title_ro, ev.title_en));
+        if (ev.location) {
+            var place = el('p', 'event-place');
+            place.appendChild(el('i', 'fa-solid fa-location-dot'));
+            place.appendChild(el('span', null, ev.location));
+            txt.appendChild(place);
+        }
+        head.appendChild(txt);
 
-        var meta = el('p', 'event-meta');
-        meta.appendChild(bi('span', null,
+        var chev = el('i', 'fa-solid fa-chevron-down event-chev');
+        chev.setAttribute('aria-hidden', 'true');
+        head.appendChild(chev);
+        art.appendChild(head);
+
+        /* --- detaliile, la click --- */
+        var moreEl = el('div', 'event-more');
+        moreEl.id = id;
+        moreEl.setAttribute('inert', '');
+        var inner = el('div', 'event-more-inner');
+
+        if (main) {
+            var cover = el('button', 'event-cover');
+            cover.type = 'button';
+            cover.setAttribute('aria-label', ev.title_ro + ' — poze');
+            var img = el('img');
+            img.src = main;
+            img.alt = ev.title_ro;
+            img.loading = 'lazy';
+            cover.appendChild(img);
+            if (all.length > 1) {
+                var badge = el('span', 'event-count');
+                badge.appendChild(el('i', 'fa-regular fa-images'));
+                badge.appendChild(document.createTextNode(' ' + all.length));
+                cover.appendChild(badge);
+            }
+            cover.addEventListener('click', function () { openLightbox(all, 0, cover); });
+            inner.appendChild(cover);
+            art.classList.add('has-cover');
+        }
+
+        var details = el('div', 'event-details');
+        var when = el('p', 'event-when');
+        when.appendChild(bi('span', null,
             fmt(d, 'ro-RO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
             fmt(d, 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })));
-        if (ev.time) meta.appendChild(el('span', null, '· ' + ev.time));
-        if (ev.location) meta.appendChild(el('span', null, '· ' + ev.location));
-        body.appendChild(meta);
+        if (ev.time) when.appendChild(el('span', null, '· ' + ev.time));
+        details.appendChild(when);
 
-        if (ev.description_ro) body.appendChild(bi('p', 'event-desc', ev.description_ro, ev.description_en));
+        if (ev.description_ro) details.appendChild(bi('p', 'event-desc', ev.description_ro, ev.description_en));
 
         var url = safeUrl(ev.link);
         if (url) {
@@ -119,32 +169,36 @@
             a.rel = 'noopener noreferrer';
             a.appendChild(el('span', 'text-ro', 'Detalii'));
             a.appendChild(el('span', 'text-en', 'Details'));
-            body.appendChild(a);
+            details.appendChild(a);
         }
-        art.appendChild(body);
 
-        var main = safeImg(ev.image);
-        var more = (Array.isArray(ev.photos) ? ev.photos : []).map(safeImg).filter(Boolean);
-        var all = (main ? [main] : []).concat(more);
-        if (all.length) {
-            var thumb = el('button', 'event-thumb');
-            thumb.type = 'button';
-            thumb.setAttribute('aria-label', ev.title_ro + ' — poze');
-            var img = el('img');
-            img.src = all[0];
-            img.alt = ev.title_ro;
-            img.loading = 'lazy';
-            thumb.appendChild(img);
-            if (all.length > 1) {
-                var badge = el('span', 'event-count');
-                badge.appendChild(el('i', 'fa-regular fa-images'));
-                badge.appendChild(document.createTextNode(' ' + all.length));
-                thumb.appendChild(badge);
-            }
-            thumb.addEventListener('click', function () { openLightbox(all, 0, thumb); });
-            art.appendChild(thumb);
-            art.classList.add('has-thumb');
+        if (more.length) {
+            details.appendChild(bi('p', 'event-mini-label', 'Galerie', 'Gallery'));
+            var mini = el('div', 'event-mini');
+            more.forEach(function (src, i) {
+                var b = el('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', ev.title_ro + ' — poza ' + (i + 1));
+                var im = el('img');
+                im.src = src;
+                im.alt = '';
+                im.loading = 'lazy';
+                b.appendChild(im);
+                b.addEventListener('click', function () { openLightbox(all, (main ? 1 : 0) + i, b); });
+                mini.appendChild(b);
+            });
+            details.appendChild(mini);
         }
+        inner.appendChild(details);
+        moreEl.appendChild(inner);
+        art.appendChild(moreEl);
+
+        head.addEventListener('click', function () {
+            var open = !art.classList.contains('open');
+            art.classList.toggle('open', open);
+            head.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (open) moreEl.removeAttribute('inert'); else moreEl.setAttribute('inert', '');
+        });
         return art;
     }
 

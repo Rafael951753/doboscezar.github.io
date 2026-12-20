@@ -31,7 +31,7 @@
     <main class="legal-page">
         <div class="container">
             <h1>Admin evenimente</h1>
-            <p id="msg" class="admin-msg" hidden></p>
+            <p id="msg" class="admin-msg" role="status" hidden></p>
 
             <section id="login" class="legal-card" hidden>
                 <h2>Autentificare</h2>
@@ -46,9 +46,16 @@
             </section>
 
             <section id="panel" hidden>
-                <div class="legal-card">
-                    <h2 id="form-title">Adaugă eveniment</h2>
-                    <form id="add-form" class="admin-form">
+                <div class="admin-bar">
+                    <h2 class="events-h">Evenimente (<span id="count">0</span>)</h2>
+                    <button type="button" id="new-btn" class="btn btn-primary admin-new"><i class="fa-solid fa-plus"></i> Eveniment nou</button>
+                </div>
+
+                <div id="list" class="events-list"></div>
+
+                <div id="form-card" class="legal-card admin-form-card" hidden>
+                    <h2 id="form-title">Eveniment nou</h2>
+                    <form id="add-form" class="admin-form" novalidate>
                         <div class="admin-grid">
                             <label>Data *<input name="date" type="date" required></label>
                             <label>Ora<input name="time" type="text" maxlength="20" placeholder="19:00"></label>
@@ -58,9 +65,10 @@
                         <label>Locație<input name="location" type="text" maxlength="140" placeholder="Sala, oraș"></label>
                         <label>Descriere (română)<textarea name="description_ro" rows="3" maxlength="600"></textarea></label>
                         <label>Descriere (engleză)<textarea name="description_en" rows="3" maxlength="600"></textarea></label>
-                        <label>Link (bilete / detalii)<input name="link" type="url" maxlength="300" placeholder="https://"></label>
+                        <label>Link (bilete / detalii)<input name="link" type="text" maxlength="300" placeholder="https://"></label>
                         <div class="admin-photos">
                             <h3>Poză principală (afiș)</h3>
+                            <p class="admin-hint">Apare sus, în detaliile evenimentului, cu fade în culoarea fundalului.</p>
                             <div id="main-current" class="admin-thumbs"></div>
                             <label>Alege poza principală<input id="main-photo" type="file" accept="image/*"></label>
                             <h3>Poze din eveniment</h3>
@@ -70,16 +78,12 @@
                         </div>
                         <div class="admin-actions">
                             <button type="submit" id="submit-btn" class="btn btn-primary">Adaugă</button>
-                            <button type="button" id="cancel-edit" class="btn btn-ghost" hidden>Anulează editarea</button>
+                            <button type="button" id="cancel-edit" class="btn btn-ghost">Anulează</button>
                         </div>
                     </form>
                 </div>
 
-                <div class="legal-card admin-list-card">
-                    <h2>Evenimente (<span id="count">0</span>)</h2>
-                    <div id="list"></div>
-                    <button type="button" id="logout" class="btn btn-ghost admin-logout">Deconectare</button>
-                </div>
+                <button type="button" id="logout" class="btn btn-ghost admin-logout">Deconectare</button>
             </section>
         </div>
     </main>

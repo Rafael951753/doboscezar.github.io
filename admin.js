@@ -50,6 +50,28 @@
         return h;
     }
 
+    // Mesaj clar din răspunsul GitHub, cu indiciu despre permisiunile tokenului
+    function ghFail(r, what) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+            var detail = j && j.message ? ' — ' + j.message : '';
+            var hint = '';
+            if (r.status === 401) hint = ' Tokenul e invalid sau a expirat: deconectează-te și creează altul.';
+            else if (r.status === 403 || r.status === 404) hint = ' Tokenul nu are voie să scrie în repo: verifică „Repository access” (doar doboscezar.github.io) și „Contents: Read and write”.';
+            throw new Error(what + ' (' + r.status + detail + ').' + hint);
+        });
+    }
+
+    // GitHub răspunde uneori 409 dacă două scrieri vin una după alta; reîncercăm de câteva ori
+    function putWithRetry(url, body, tries) {
+        return fetch(url, { method: 'PUT', headers: headers({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) })
+            .then(function (r) {
+                if (r.status === 409 && tries > 0) {
+                    return new Promise(function (ok) { setTimeout(ok, 700); }).then(function () { return putWithRetry(url, body, tries - 1); });
+                }
+                return r;
+            });
+    }
+
     /* ---------- base64 (UTF-8) ---------- */
     function b64decode(b64) {
         var bin = atob(b64.replace(/\s/g, ''));
@@ -93,10 +115,10 @@
     function saveEvents(events, message) {
         var body = { message: message, content: b64encode(JSON.stringify({ events: events }, null, 2) + '\n'), branch: BRANCH };
         if (state.sha) body.sha = state.sha;
-        return fetch(API + '/contents/' + PATH, { method: 'PUT', headers: headers({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) })
+        return putWithRetry(API + '/contents/' + PATH, body, 3)
             .then(function (r) {
                 if (r.status === 409 || r.status === 422) throw new Error('Lista s-a schimbat între timp. Am reîncărcat-o; încearcă din nou.');
-                if (!r.ok) throw new Error('Salvarea a eșuat (' + r.status + ').');
+                if (!r.ok) return ghFail(r, 'Salvarea listei a eșuat');
                 return r.json();
             }).then(function (res) {
                 state.sha = res.content.sha;
@@ -122,14 +144,12 @@
 
     function uploadPhoto(file, evId, n) {
         var path = PHOTO_DIR + '/' + evId + '/' + Date.now().toString(36) + '-' + n + '.jpg';
-        return toJpegBytes(file).then(function (bytes) {
-            return fetch(API + '/contents/' + path, {
-                method: 'PUT',
-                headers: headers({ 'Content-Type': 'application/json' }),
-                body: JSON.stringify({ message: 'Events: photo ' + evId, content: bytesToB64(bytes), branch: BRANCH })
-            });
+        return toJpegBytes(file).catch(function () {
+            throw new Error('Poza „' + file.name + '” nu poate fi citită. Folosește un fișier JPG sau PNG.');
+        }).then(function (bytes) {
+            return putWithRetry(API + '/contents/' + path, { message: 'Events: photo ' + evId, content: bytesToB64(bytes), branch: BRANCH }, 3);
         }).then(function (r) {
-            if (!r.ok) throw new Error('Încărcarea pozei ' + file.name + ' a eșuat (' + r.status + ').');
+            if (!r.ok) return ghFail(r, 'Încărcarea pozei ' + file.name + ' a eșuat');
             return path;
         });
     }
@@ -159,27 +179,49 @@
         return events.slice().sort(function (a, b) { return String(b.date + (b.time || '')).localeCompare(String(a.date + (a.time || ''))); });
     }
 
+    var MONTHS = ['ian', 'feb', 'mar', 'apr', 'mai', 'iun', 'iul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
     function render() {
         list.textContent = '';
         $('count').textContent = String(state.events.length);
         if (!state.events.length) {
             var p = document.createElement('p');
-            p.className = 'admin-empty';
-            p.textContent = 'Nu există evenimente. Adaugă primul mai sus.';
+            p.className = 'events-empty';
+            p.textContent = 'Nu există evenimente. Apasă „Eveniment nou” ca să adaugi primul.';
             list.appendChild(p);
             return;
         }
         sorted(state.events).forEach(function (ev) {
-            var row = document.createElement('div');
-            row.className = 'admin-row';
-            var info = document.createElement('div');
-            var t = document.createElement('strong');
+            var p = ev.date.split('-');
+            var row = document.createElement('article');
+            row.className = 'event admin-event';
+
+            var head = document.createElement('div');
+            head.className = 'event-head';
+
+            var date = document.createElement('div');
+            date.className = 'event-date';
+            var day = document.createElement('strong');
+            day.textContent = String(+p[2]);
+            var mon = document.createElement('span');
+            mon.className = 'event-month';
+            mon.textContent = MONTHS[+p[1] - 1] || '';
+            var yr = document.createElement('small');
+            yr.textContent = p[0];
+            date.appendChild(day); date.appendChild(mon); date.appendChild(yr);
+
+            var txt = document.createElement('div');
+            txt.className = 'event-text';
+            var t = document.createElement('h3');
+            t.className = 'event-title';
             t.textContent = ev.title_ro;
-            var m = document.createElement('span');
+            txt.appendChild(t);
+            var place = document.createElement('p');
+            place.className = 'event-place';
             var nPhotos = (ev.image ? 1 : 0) + (ev.photos ? ev.photos.length : 0);
-            m.textContent = ev.date + (ev.time ? ' · ' + ev.time : '') + (ev.location ? ' · ' + ev.location : '') + ' · ' + nPhotos + ' poze';
-            info.appendChild(t);
-            info.appendChild(m);
+            place.textContent = (ev.location || 'Fără locație') + ' · ' + nPhotos + ' poze';
+            txt.appendChild(place);
+
             var actions = document.createElement('div');
             actions.className = 'admin-row-actions';
             var edit = document.createElement('button');
@@ -194,8 +236,9 @@
             del.addEventListener('click', function () { remove(ev); });
             actions.appendChild(edit);
             actions.appendChild(del);
-            row.appendChild(info);
-            row.appendChild(actions);
+
+            head.appendChild(date); head.appendChild(txt); head.appendChild(actions);
+            row.appendChild(head);
             list.appendChild(row);
         });
     }
@@ -248,11 +291,20 @@
         draft = { image: '', photos: [] };
         removed = [];
         form.reset();
-        $('form-title').textContent = 'Adaugă eveniment';
+        $('form-title').textContent = 'Eveniment nou';
         $('submit-btn').textContent = 'Adaugă';
-        $('cancel-edit').hidden = true;
+        $('form-card').hidden = true;
+        $('new-btn').hidden = false;
         renderPhotos();
     }
+
+    $('new-btn').addEventListener('click', function () {
+        resetForm();
+        $('form-card').hidden = false;
+        $('new-btn').hidden = true;
+        say('');
+        $('form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     function startEdit(ev) {
         editing = ev;
@@ -264,10 +316,11 @@
         });
         $('form-title').textContent = 'Editează: ' + ev.title_ro;
         $('submit-btn').textContent = 'Salvează modificările';
-        $('cancel-edit').hidden = false;
+        $('form-card').hidden = false;
+        $('new-btn').hidden = true;
         renderPhotos();
         say('');
-        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     $('cancel-edit').addEventListener('click', function () { resetForm(); say(''); });
@@ -290,7 +343,8 @@
         };
         if (!/^\d{4}-\d{2}-\d{2}$/.test(ev.date)) return say('Alege o dată validă.', 'err');
         if (!ev.title_ro) return say('Titlul în română este obligatoriu.', 'err');
-        if (ev.link && !/^https?:\/\//i.test(ev.link)) return say('Linkul trebuie să înceapă cu http:// sau https://', 'err');
+        if (ev.link && !/^https?:\/\//i.test(ev.link)) ev.link = 'https://' + ev.link;
+        if (ev.link && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(ev.link)) return say('Linkul nu pare valid.', 'err');
 
         var mainFile = $('main-photo').files[0] || null;
         var newFiles = Array.prototype.slice.call($('more-photos').files);
