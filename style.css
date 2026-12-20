@@ -238,8 +238,8 @@ body.menu-open .mobile-menu a.m-link:nth-child(3) { transition-delay: .29s; }
     linear-gradient(90deg, rgba(12,11,10,0) 25%, rgba(12,11,10,.55) 55%, rgba(12,11,10,.92) 80%),
     linear-gradient(180deg, rgba(12,11,10,.5) 0%, rgba(12,11,10,0) 25%, rgba(12,11,10,0) 60%, var(--bg) 100%);
 }
-.hero .container { display: flex; justify-content: flex-end; }
-.hero-content { width: min(560px, 100%); padding-top: var(--nav-h); }
+.hero .container { display: flex; justify-content: flex-end; position: relative; z-index: 2; }
+.hero-content { width: min(560px, 100%); padding-top: var(--nav-h); padding-bottom: 150px; }
 
 .hero-title {
   font-family: var(--font-display);
@@ -281,12 +281,12 @@ body.menu-open .mobile-menu a.m-link:nth-child(3) { transition-delay: .29s; }
 
 /* guitar strings */
 .strings {
-  position: absolute; left: 0; right: 0; bottom: 110px; z-index: 1;
-  display: grid; gap: 9px;
+  position: absolute; left: 0; right: 0; bottom: 24px; z-index: 0;
+  display: grid; gap: 5px;
   pointer-events: none;
 }
 .string {
-  height: 14px; position: relative; pointer-events: auto;
+  height: 10px; position: relative; pointer-events: auto;
 }
 .string::before {
   content: ""; position: absolute; left: 0; right: 0; top: 50%;
