@@ -33,6 +33,21 @@
       "description_en": "Interplay concert by the Radu Vâlcu Quintet, together with the UNAGE Guitar Orchestra. Project co-financed by the Administration of the National Cultural Fund.",
       "image": "evenimente/interplay-rvq-2026/afis.webp",
       "photos": []
+    },
+    {
+      "id": "mxwe20k7nzx2",
+      "date": "2026-03-25",
+      "time": "19:00",
+      "title_ro": "Albastrup",
+      "location": "Sala Uzina cu teatru Iasi",
+      "participants": "Mara Boană\nCezar Doboș\nJeni Stănilă\nAndrei Emilian\nIllia Pieshyn\nBianca Baciu\nSandra Grigoș\nAna Maria Roșu \nGabriela Toma",
+      "description_ro": "Acest moment artistic a fost reprezentatia în scenă a lucrării de licență a Marei Boană, ceea ce a constat în îmbinarea muzicii atât live și a efectelor sonore, alături de momente de coregrafie pentru a sugera culoarea albastră.",
+      "description_en": "This artistic performance was the stage adaptation of Mara Boană’s bachelor’s thesis. It brought together live music and sound effects, alongside choreographed sequences, to evoke and express the colour blue.",
+      "image": "evenimente/mxwe20k7nzx2/mxwe20k8-0.jpg",
+      "photos": [
+        "evenimente/mxwe20k7nzx2/mxwe22mo-1.jpg",
+        "evenimente/mxwe20k7nzx2/mxwe26ks-2.jpg"
+      ]
     }
   ]
 }
