@@ -76,6 +76,14 @@
             else if (e.key === 'ArrowLeft' && lbUrls.length > 1) lbStep(-1);
             else if (e.key === 'ArrowRight' && lbUrls.length > 1) lbStep(1);
         });
+        var sx = null;
+        lb.addEventListener("touchstart", function (ev) { sx = ev.touches[0].clientX; }, { passive: true });
+        lb.addEventListener("touchend", function (ev) {
+            if (sx === null) return;
+            var dx = ev.changedTouches[0].clientX - sx;
+            sx = null;
+            if (Math.abs(dx) > 50 && lbUrls.length > 1) lbStep(dx < 0 ? 1 : -1);
+        });
         document.body.appendChild(lb);
     }
     function openLightbox(urls, start, opener) {

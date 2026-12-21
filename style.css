@@ -684,7 +684,7 @@ body.menu-open .mobile-menu a.m-link:nth-child(3) { transition-delay: .29s; }
 }
 
 /* ---------- cookie banner ---------- */
-#dc-cookies { position: fixed; inset: auto 0 0 0; z-index: 120; display: flex; justify-content: center; padding: 14px; pointer-events: none; }
+#dc-cookies { position: fixed; inset: auto 0 0 0; z-index: 85; display: flex; justify-content: center; padding: 14px; pointer-events: none; }
 #dc-cookies[hidden] { display: none; }
 .dc-cookies-box { pointer-events: auto; width: 100%; max-width: 560px; padding: 22px; border-radius: 24px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); }
 .dc-cookies-head { display: flex; gap: 14px; align-items: flex-start; }
@@ -898,4 +898,33 @@ body.lb-open { overflow: hidden; }
   .lb-close { top: 14px; right: 14px; }
   .lb-count { bottom: 38px; }
   .modal-prev, .modal-next { top: auto; bottom: 18px; margin: 0; }
+}
+
+/* ---------- galerii: butoane mereu deasupra și ușor de atins pe telefon ---------- */
+.modal-btn, .lb-btn { z-index: 5; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+body.lb-open #dc-cookies { display: none; }
+@media (max-width: 760px), (hover: none) {
+  .modal { padding: 60px 10px 110px; }
+  .modal-btn, .lb-btn { width: 56px; height: 56px; font-size: 20px; background: rgba(25,23,20,.85); }
+  .modal-prev, .lb-prev { left: 20px; }
+  .modal-next, .lb-next { right: 20px; }
+  .modal-prev, .modal-next, .lb-prev, .lb-next { top: auto; margin: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
+  #text-descriere, .lb-count { bottom: calc(env(safe-area-inset-bottom, 0px) + 58px); }
+  .lb { padding: 14px 10px 120px; }
+  .lb-img { max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); }
+}
+
+/* ---------- telefon: hero simplificat (nume la dreapta, doar butonul de recital) ---------- */
+@media (max-width: 820px) {
+  .hero .container { justify-content: flex-end; }
+  .hero-content { text-align: right; }
+  .hero .eyebrow, .hero-role, .hero-actions .btn-primary { display: none; }
+  .hero-title .line:last-child { padding-left: 0; }
+  .hero-actions { justify-content: flex-end; margin-top: 28px; }
+  .hero-actions .btn { flex: 0 0 auto; }
+}
+
+.hero-tag { display: none; }
+@media (max-width: 820px) {
+  .hero-tag { display: block; margin: 6px 0 0; font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-2); }
 }
