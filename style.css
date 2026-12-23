@@ -236,6 +236,7 @@ body.menu-open .mobile-menu a.m-link:nth-child(3) { transition-delay: .29s; }
 }
 .hero .container { display: flex; justify-content: flex-end; position: relative; z-index: 2; }
 .hero-content { width: min(560px, 100%); padding-top: var(--nav-h); padding-bottom: 150px; }
+@media (min-width: 821px) { .hero .container { max-width: none; padding-right: clamp(24px, 4vw, 64px); } .hero-content { width: min(520px, 100%); } }
 
 .hero-title {
   font-family: var(--font-display);
