@@ -276,6 +276,14 @@ body.menu-open .mobile-menu a.m-link:nth-child(3) { transition-delay: .29s; }
 .fade-up { opacity: 0; transform: translateY(24px); animation: fadeUp 1s var(--ease) forwards; animation-delay: var(--d, 1s); }
 @keyframes fadeUp { to { opacity: 1; transform: none; } }
 
+/* textul din hero nu mai acoper\u0103 corzile */
+.hero .container, .hero-content { pointer-events: none; }
+.hero-content > * { pointer-events: auto; }
+
+/* cand GSAP e incarcat, el preia animatiile de intrare */
+html.gsap .fade-up:not(.scroll-cue), html.gsap .split .ch { animation: none; }
+html.gsap .reveal:not(.vizibil) { transition: none; }
+
 /* guitar strings */
 .strings {
   position: absolute; left: 0; right: 0; bottom: 24px; z-index: 0;

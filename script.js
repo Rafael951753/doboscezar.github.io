@@ -85,7 +85,9 @@ function initStrings() {
 
 /* ---------- 6. Animații la scroll ---------- */
 function initReveal() {
-    var items = document.querySelectorAll('.reveal, .reveal-img, .year-group, [data-count]');
+    // cu GSAP, elementele .reveal simple sunt animate in anim.js
+    var gs = document.documentElement.classList.contains('gsap');
+    var items = document.querySelectorAll((gs ? '' : '.reveal, ') + '.reveal-img, .year-group, [data-count]');
     if (!('IntersectionObserver' in window)) {
         items.forEach(function (el) { el.classList.add('vizibil'); });
         return;
