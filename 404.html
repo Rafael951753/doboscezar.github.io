@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina nu a fost găsită — Doboș Cezar</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0c0b0a">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+
+<body>
+    <header class="nav scrolled">
+        <div class="container">
+            <a href="index.html" class="brand" aria-label="Doboș Cezar">
+                <span class="brand-mark">DC</span>
+                <span class="brand-name">Doboș Cezar</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><span class="text-ro">Acasă</span><span class="text-en">Home</span></a></li>
+                <li><a href="gallery.html"><span class="text-ro">Galerie</span><span class="text-en">Gallery</span></a></li>
+                <li><a href="awards.html"><span class="text-ro">Premii</span><span class="text-en">Awards</span></a></li>
+                <li><a href="events.html"><span class="text-ro">Evenimente</span><span class="text-en">Events</span></a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="lang-switch" role="group" aria-label="Limbă / Language">
+                    <button class="steag" data-lang="ro">RO</button>
+                    <button class="steag" data-lang="en">EN</button>
+                </div>
+                <button class="burger" aria-label="Meniu" aria-expanded="false"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Meniu mobil">
+        <a href="index.html" class="m-link"><small>01</small><span class="text-ro">Acasă</span><span class="text-en">Home</span></a>
+        <a href="gallery.html" class="m-link"><small>02</small><span class="text-ro">Galerie</span><span class="text-en">Gallery</span></a>
+        <a href="awards.html" class="m-link"><small>03</small><span class="text-ro">Premii</span><span class="text-en">Awards</span></a>
+        <a href="events.html" class="m-link"><small>04</small><span class="text-ro">Evenimente</span><span class="text-en">Events</span></a>
+        <div class="lang-switch" role="group" aria-label="Limbă / Language">
+            <button class="steag" data-lang="ro">RO</button>
+            <button class="steag" data-lang="en">EN</button>
+        </div>
+    </nav>
+
+    <main class="legal-page error-page">
+        <div class="container">
+            <p class="error-code" aria-hidden="true">404</p>
+            <h1><span class="text-ro">Pagina nu a fost găsită</span><span class="text-en">Page not found</span></h1>
+            <p class="error-text"><span class="text-ro">Linkul este greșit sau pagina a fost mutată. Poți reveni la prima pagină.</span><span class="text-en">The link is wrong or the page has moved. You can go back to the home page.</span></p>
+            <div class="error-actions">
+                <a href="/" class="btn btn-primary"><span class="text-ro">Înapoi la prima pagină</span><span class="text-en">Back to home</span><i class="fa-solid fa-arrow-right"></i></a>
+                <a href="events.html" class="btn btn-ghost"><span class="text-ro">Vezi evenimentele</span><span class="text-en">See events</span></a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <span class="brand-name">Doboș Cezar</span>
+            <p>© <span id="an">2026</span> Doboș Cezar · <span class="text-ro">Toate drepturile rezervate</span><span class="text-en">All rights reserved</span></p>
+            <a href="#top" class="to-top"><span class="text-ro">Sus</span><span class="text-en">Back to top</span> <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+        <div class="container">
+            <div class="footer-legal">
+                <nav aria-label="Legal">
+                    <a href="privacy.html"><span class="text-ro">Confidențialitate</span><span class="text-en">Privacy</span></a>
+                    <a href="terms.html"><span class="text-ro">Termeni</span><span class="text-en">Terms</span></a>
+                    <a href="privacy.html#cookies">Cookie-uri</a>
+                    <button type="button" data-dc-cookies-open><span class="text-ro">Setări cookie</span><span class="text-en">Cookie settings</span></button>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=3"></script>
+    <script src="cookies.js?v=3"></script>
+</body>
+
+</html>
